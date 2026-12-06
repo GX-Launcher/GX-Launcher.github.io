@@ -125,7 +125,7 @@
   <div class="title-bar">
     <div class="title-logo">
       <div class="title-dot"></div>
-      GX-LAUNCHER <span class="ver">2.5.1</span>
+      GX-LAUNCHER <span class="ver">2.6</span>
     </div>
   </div>
 
@@ -135,7 +135,7 @@
     <div class="sidebar">
       <div class="profile">
         <div class="profile-label">Player</div>
-        <span class="profile-name" id="profile-name">Player</span>
+        <span class="profile-name" id="profile-name">Not Signed In</span>
         <div class="profile-status"><div class="status-dot"></div>ONLINE</div>
       </div>
       <nav>
@@ -196,18 +196,15 @@
 
       <div class="settings-scroll">
 
-        <!-- PROFILE -->
+        <!-- ACCOUNT -->
         <div class="settings-section">
-          <div class="settings-section-title">Profile</div>
+          <div class="settings-section-title">Account</div>
           <div class="settings-row">
             <div>
-              <div class="settings-label">Username</div>
-              <div class="settings-desc">Displayed in the launcher sidebar across all pages</div>
+              <div class="settings-label">Account Settings</div>
+              <div class="settings-desc">Opens in its own window: sign in, chat profile, display name, blocked users and account options.</div>
             </div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <input class="settings-input" id="username-input" type="text" placeholder="Enter username" maxlength="24">
-              <button class="settings-btn" onclick="saveUsername()">Save</button>
-            </div>
+            <button class="settings-btn" id="acct-open" onclick="openAccountSettings()">Account Settings</button>
           </div>
         </div>
 
@@ -353,6 +350,7 @@
 
 <!-- Toast -->
 <div class="toast" id="toast"></div>
+
 
 </body>
 </html>

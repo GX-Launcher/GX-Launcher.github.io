@@ -20,7 +20,7 @@
     .chat-msgs{flex:1;min-height:0;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:var(--scroll) transparent}
     .msg{max-width:72%;display:flex;flex-direction:column;gap:3px}
     .msg.me{align-self:flex-end;align-items:flex-end}
-    .msg .meta{font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:.08em}
+    .msg .meta{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:.08em}
     .msg .bub{padding:8px 12px;border:1px solid var(--border);background:var(--panel);color:var(--text-bright);font-family:var(--sans);font-size:16px;line-height:1.35;word-break:break-word;white-space:pre-wrap}
     .msg.me .bub{border-color:var(--border2);background:var(--accent-glow)}
     .newdiv{align-self:stretch;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--accent)}
@@ -48,18 +48,83 @@
     .naming .chat-side{display:none}
     .naming .chat-msgs,.naming .typing-panel,.naming .chat-input-row{display:none!important}
     .name-title{font-family:var(--mono);font-size:13px;letter-spacing:.2em;color:var(--text-bright)}
-    .name-row{display:flex;gap:8px;width:min(360px,86%)}
-    .name-row input{flex:1;background:var(--bg);border:1px solid var(--border);color:var(--text-bright);padding:9px 12px;font-family:var(--sans);font-size:16px;outline:none}
-    .name-row input:focus{border-color:var(--border2)}
-    .name-row button{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:0 18px;font-family:var(--mono);letter-spacing:.14em;cursor:pointer}
-    .name-row button:hover{background:var(--accent);color:#000}
+    .auth-form{display:flex;flex-direction:column;gap:8px;width:min(360px,86%)}
+    .auth-form input{background:var(--bg);border:1px solid var(--border);color:var(--text-bright);padding:9px 12px;font-family:var(--sans);font-size:16px;outline:none}
+    .auth-form input:focus{border-color:var(--border2)}
+    .auth-btns{display:flex;gap:8px}
+    .auth-btns button,.up-btn,.gb{background:transparent;border:1px solid #444;color:#888;font-family:'Segoe UI',sans-serif;font-size:11px;padding:6px 14px;letter-spacing:.08em;cursor:pointer;transition:border-color .15s,color .15s;white-space:nowrap}
+    .auth-btns button{flex:1}
+    .auth-btns button:hover:not(:disabled),.up-btn:hover:not(:disabled),.gb:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+    .auth-btns button:disabled,.up-btn:disabled,.gb:disabled{opacity:.35;cursor:not-allowed}
+    .up-btn{height:36px;min-width:84px}
+    .auth-hint{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--text-dim);text-align:center}
+    .auth-err{min-height:14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#f55;text-align:center}
+    .lnk{background:none;border:none;color:var(--text-dim);font:inherit;letter-spacing:inherit;cursor:pointer;margin-left:14px}
+    .lnk:hover{color:var(--accent)}
+    .naming .chan-bar{display:none}
+    .bub img,.bub video{display:block;max-width:100%;max-height:260px;margin:4px 0}
+    .bub audio{display:block;max-width:100%;margin:4px 0}
+    .fl{display:block;color:var(--accent);font-family:var(--mono);font-size:13px;text-decoration:none;white-space:normal}
+    .fl:hover{color:var(--accent-hi)}
+    .chat-col{position:relative}
+    .chan-bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px;border-bottom:1px solid var(--border)}
+    .gb.selected{border-color:var(--accent);color:var(--accent);background:var(--accent-glow)}
+    .gb .u{margin-left:8px;background:var(--accent);color:#000;padding:0 5px;font-size:10px}
+    .gb.wide{display:block;width:100%;margin-top:8px}
+    .gb.bad{color:#f55;border-color:#f55}
+    .gb.bad:hover:not(:disabled){color:#f55;border-color:#f55;background:rgba(255,85,85,.12)}
+    .av{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;overflow:hidden;background:var(--bg3);border:1px solid var(--border2);color:var(--accent);font-family:var(--mono);text-transform:uppercase}
+    .av img{width:100%;height:100%;object-fit:cover;display:block}
+    .msg .tag{color:var(--accent);font-weight:bold}
+    .msg .un{opacity:.6}
+    .dots{margin-left:2px;background:none;border:none;color:var(--text-dim);font-size:14px;line-height:1;cursor:pointer;padding:0 4px}
+    .dots:hover{color:var(--accent)}
+    .msg-reply{font-family:var(--mono);font-size:11px;color:var(--text-dim);border-left:2px solid var(--accent);padding-left:6px;margin-bottom:4px;cursor:pointer}
+    .msg-edited{font-family:var(--mono);font-size:10px;color:var(--text-dim);margin-left:6px}
+    .mention{color:var(--accent-hi);background:var(--accent-glow);padding:0 2px}
+    .mention.me{font-weight:bold}
+    .msg.mentioned .bub{border-color:var(--accent)}
+    .msg.flash .bub{background:var(--accent-glow)}
+    .msg-edit{width:100%;min-width:260px;background:var(--bg);color:var(--text-bright);border:1px solid var(--border2);font-family:var(--sans);font-size:16px;padding:6px;resize:none;outline:none}
+    .msg-edit-hint{font-family:var(--mono);font-size:9px;color:var(--text-dim);margin-top:4px}
+    .idle{align-self:center;margin:auto;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--text-dim)}
+    .replybar{padding:6px 16px;border-top:1px solid var(--border);background:var(--bg2);font-family:var(--mono);font-size:11px;color:var(--text-dim)}
+    .replybar span{cursor:pointer;margin-left:10px;color:var(--accent)}
+    .mentions{position:absolute;left:16px;bottom:58px;background:var(--panel);border:1px solid var(--accent);z-index:5}
+    .mentions div{padding:5px 12px;font-family:var(--mono);font-size:12px;cursor:pointer;color:var(--text-bright)}
+    .mentions div:hover{background:var(--hover)}
+    .replybar[hidden],.mentions[hidden],.idle[hidden]{display:none}
+    .naming .replybar,.naming .mentions,.naming .idle{display:none!important}
+    .member{cursor:pointer}
+    #ctx{position:fixed;z-index:10002;min-width:150px;background:var(--panel);border:1px solid var(--accent);font-family:var(--mono);font-size:12px}
+    #ctx div{padding:7px 14px;cursor:pointer;color:var(--text-bright)}
+    #ctx div:hover{background:var(--hover)}
+    #ctx .bad{color:#f55}
+    #ctx .hd{cursor:default;max-width:240px;border-bottom:1px solid var(--border);word-break:break-word}
+    .ov{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:10001;display:flex;align-items:center;justify-content:center}
+    .dlg{position:relative;width:320px;max-width:94vw;max-height:88vh;overflow-y:auto;background:var(--panel);border:1px solid var(--accent);padding:20px;font-family:var(--mono)}
+    .dlg.sm{width:300px}
+    .dlg.bad{border-color:#f55}
+    .dt{font-size:12px;letter-spacing:.2em;color:var(--accent);margin-bottom:10px;word-break:break-word}
+    .dl{font-size:10px;letter-spacing:.2em;color:var(--text-dim);margin:14px 0 6px;border-top:1px solid var(--border);padding-top:10px}
+    .note{font-size:10px;line-height:1.5;color:var(--text-dim);margin-bottom:6px}
+    .bio{font-size:11px;line-height:1.5;color:var(--text);white-space:pre-wrap;word-break:break-word}
+    .center{display:flex;justify-content:center}
+    .xb{position:absolute;top:8px;right:12px;background:none;border:0;color:var(--accent);font-family:var(--mono);font-size:18px;cursor:pointer}
+    .din{width:100%;background:var(--bg);color:var(--text-bright);border:1px solid var(--border);padding:7px 9px;font-family:var(--mono);font-size:12px;outline:none;resize:none}
+    .din:focus{border-color:var(--border2)}
+    .drow{display:flex;align-items:center;gap:8px;margin-top:8px}
+    .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:var(--text)}
+    .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--accent);color:var(--text-bright);padding:8px 16px;font-family:var(--mono);font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10005}
+    .toast.show{opacity:1}
   </style>
 </head>
 <body>
+<div class="toast" id="toast"></div>
 <div class="launcher">
 
   <div class="title-bar">
-    <div class="title-logo"><div class="title-dot"></div>GX-LAUNCHER <span class="ver">v2.5.1</span></div>
+    <div class="title-logo"><div class="title-dot"></div>GX-LAUNCHER <span class="ver">v2.6</span></div>
     
   </div>
 
@@ -67,7 +132,7 @@
     <div class="sidebar">
       <div class="profile">
         <div class="profile-label">Player</div>
-        <span class="profile-name" id="profile-name">Player</span>
+        <span class="profile-name" id="profile-name">Not Signed In</span>
         <div class="profile-status"><div class="status-dot"></div>ONLINE</div>
       </div>
       <nav>
@@ -132,16 +197,25 @@
             <span id="onlineCount">0 ONLINE</span>
           </div>
           <div class="name-screen" id="nameScreen">
-            <div class="name-title">CHOOSE A CHAT NAME</div>
-            <div class="name-row">
-              <input type="text" id="nameInput" placeholder="e.g. Jon" maxlength="16" autocomplete="off" spellcheck="false">
-              <button id="nameBtn">ENTER</button>
+            <div class="name-title">SIGN IN TO CHAT</div>
+            <div class="auth-form">
+              <input type="text" id="userInput" placeholder="Username" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false">
+              <input type="password" id="passInput" placeholder="Password" maxlength="128" autocomplete="current-password">
+              <div class="auth-btns"><button id="signIn">SIGN IN</button><button id="signUp">CREATE ACCOUNT</button></div>
+              <div class="auth-err" id="authErr"></div>
+              <div class="auth-hint">USERNAME 3-20 LETTERS, NUMBERS OR _ &middot; PASSWORD 6+</div>
             </div>
           </div>
+          <div class="chan-bar" id="chans"></div>
           <div class="chat-msgs" id="msgs"></div>
+          <div class="idle" id="idle" hidden>NO MESSAGES YET</div>
           <div class="typing-panel" id="typingPanel"></div>
+          <div class="replybar" id="replybar" hidden></div>
+          <div class="mentions" id="mentions" hidden></div>
           <div class="chat-input-row">
-            <input type="text" id="chatInput" placeholder="Type a message..." maxlength="500" autocomplete="off" spellcheck="false" disabled>
+            <button class="up-btn" id="upBtn" disabled>UPLOAD</button>
+            <input type="file" id="fileInput" hidden>
+            <input type="text" id="chatInput" placeholder="Type a message..." maxlength="2000" autocomplete="off" spellcheck="false" disabled>
             <button class="play-button" id="sendBtn" onclick="sendMsg()" disabled>SEND</button>
           </div>
         </div>
@@ -154,280 +228,508 @@
   </div>
 </div>
 
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 (function () {
-  const TOPIC = 'gx-launcher-chat-q8m4w2zr';   // presence channel (ntfy.sh)
+  const API = 'https://gx-chat.jonstearns00-3.workers.dev';
+  const MAX_FILE = 50 * 1024 * 1024;
   const $ = id => document.getElementById(id);
 
-  let peer = null, me = '', myName = '';
-  const conns = {};      // id -> DataConnection (open)
-  const pending = {};    // id -> timeout while connecting
-  const names = {};      // id -> display name
-  const drafts = {};     // id -> {text, at}
-  let announceTimer = null, heartbeat = null;
+  let token = '', me = '', ws = null, active = false, retry = 0, retryT = null, hb = null;
+  let channels = [], room = '', msgs = {}, more = {}, oldPending = '', unread = {};
+  let isAdmin = false, god = '', cased = {}, pfps = {}, bios = {}, dnames = {}, allUsers = [], replyTo = null, mList = [];
+  let pn = { nicks: {}, blocks: [], mutes: [] };
+  const online = new Set();
+  const drafts = {};     // user -> {room, at}
 
-  const post = body => fetch('https://ntfy.sh/' + TOPIC, { method: 'POST', body }).catch(() => {});
-  const ID_OK = /^gx-[A-Za-z0-9]{1,16}-[0-9a-f]{8}$/;
-  const cleanName = s => String(s || '').replace(/[^a-zA-Z0-9]/g, '').slice(0, 16);
-  const nameOf = id => names[id] || (id.split('-')[1] || 'peer');
-  const hex8 = () => [...crypto.getRandomValues(new Uint8Array(4))].map(x => x.toString(16).padStart(2, '0')).join('');
+  const sget = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+  const sset = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
+  const h = (tag, txt, cls, par) => { const e = document.createElement(tag); if (txt) e.textContent = txt; if (cls) e.className = cls; if (par) par.appendChild(e); return e; };
+  const send = o => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); };
+  const fmtSize = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
+  const fileUrl = id => API + '/api/file/' + id;
 
-  function setSig(state, text) {
-    $('sigDot').className = 'dot ' + state;
-    $('sigText').textContent = text;
+  let tt = 0;
+  function toast(m) {
+    const t = $('toast'); t.textContent = m.charAt(0).toUpperCase() + m.slice(1); t.classList.add('show');
+    clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2800);
   }
+  function setSig(state, text) { $('sigDot').className = 'dot ' + state; $('sigText').textContent = text; }
 
-  // ---------- startup ----------
+  let actx = null;
+  function pingSound() { // short two-note beep
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      [[880, 0], [1175, 0.12]].forEach(n => {
+        const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + n[1];
+        o.type = 'sine'; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+        o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.2);
+      });
+    } catch (e) {}
+  }
+  ['click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {} }));
+
+  // ---------- startup / sign in ----------
   document.addEventListener('DOMContentLoaded', () => {
-    let saved = '';
-    try { saved = (typeof getCookie === 'function' ? getCookie('username') : '') || localStorage.getItem('gxChatName') || ''; } catch (e) {}
-    saved = cleanName(saved);
-    if (saved && saved.toLowerCase() !== 'player') return start(saved);
-    const input = $('nameInput');
-    input.value = saved; input.focus();
-    const done = () => {
-      const n = cleanName(input.value);
-      if (!n) { input.focus(); return; }
-      try { localStorage.setItem('gxChatName', n); } catch (e) {}
-      // save as the launcher username too, so Settings and the sidebar show it
-      try { if (typeof setCookie === 'function') setCookie('username', n, 365); } catch (e) {}
-      document.querySelectorAll('.profile-name, #profile-name').forEach(el => el.textContent = n);
-      start(n);
-    };
-    $('nameBtn').onclick = done;
-    input.addEventListener('keydown', e => { if (e.key === 'Enter') done(); });
-  });
-
-  function start(name) {
-    myName = name;
-    $('chatCol').classList.remove('naming');
-    $('chatInput').addEventListener('input', onTyping);
-    $('chatInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendMsg(); });
-    initPeer();
-    startPresenceStream();
+    $('chatInput').addEventListener('input', () => { onTyping(); mentionUpdate(); });
+    $('chatInput').addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === 'Tab') && mList.length) { e.preventDefault(); return mentionPick(mList[0]); }
+      if (e.key === 'Enter') sendMsg();
+    });
+    $('sendBtn').onclick = sendMsg;
+    $('signIn').onclick = () => auth('login');
+    $('signUp').onclick = () => auth('register');
+    [$('userInput'), $('passInput')].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') auth('login'); }));
+    $('upBtn').onclick = () => $('fileInput').click();
+    $('fileInput').onchange = e => { upload(e.target.files[0]); e.target.value = ''; };
+    $('msgs').addEventListener('scroll', onScroll);
     setInterval(sweepDrafts, 1000);
-    setInterval(pingAll, 5000);
-  }
 
-  // ---------- peer ----------
-  function initPeer() {
-    me = 'gx-' + myName + '-' + hex8();
-    peer = new Peer(me, { debug: 0 });
-
-    peer.on('open', () => {
-      setSig('ok', 'ONLINE AS ' + myName.toUpperCase());
-      $('chatInput').disabled = false; $('sendBtn').disabled = false;
-      sys('You joined as ' + myName + '. Waiting for others...');
-      announce();
-      announceTimer = setInterval(announce, 15000);
-      renderMembers();
-    });
-    peer.on('connection', c => wire(c));
-    peer.on('disconnected', () => { setSig('wait', 'RECONNECTING...'); try { peer.reconnect(); } catch (e) {} });
-    peer.on('error', err => {
-      if (err.type === 'peer-unavailable') return;
-      if (err.type === 'unavailable-id') { clearInterval(announceTimer); initPeer(); return; }
-      if (['server-error', 'socket-error', 'socket-closed', 'network'].includes(err.type)) {
-        setSig('err', 'NO SIGNAL — RETRYING'); clearInterval(announceTimer);
-        setTimeout(() => { try { peer.destroy(); } catch (e) {} initPeer(); }, 4000);
-      }
-    });
-  }
-
-  const announce = () => post(me);
-
-  addEventListener('pagehide', () => {
-    if (me) navigator.sendBeacon('https://ntfy.sh/' + TOPIC, 'leave:' + me);
-    broadcast({ t: 'bye' });
-    Object.values(conns).forEach(c => { try { c.close(); } catch (e) {} });
+    token = sget('gxChatToken');
+    if (!token) return showLogin();
+    fetch(API + '/api/me', { headers: { Authorization: 'Bearer ' + token } })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(j => enter(j.username, j.disp))
+      .catch(st => { if (st === 401) { token = ''; sset('gxChatToken', ''); } showLogin(); });
   });
-  // a page restored from the back/forward cache has dead connections
-  addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 
-  // find others via ntfy presence; the lower id dials, so each pair links once
-  function startPresenceStream() {
-    const es = new EventSource('https://ntfy.sh/' + TOPIC + '/sse?since=2m');
-    es.onmessage = e => {
-      try {
-        const m = JSON.parse(e.data);
-        if (m.event !== 'message' || typeof m.message !== 'string') return;
-        if (m.message.startsWith('leave:')) return;
-        const id = m.message;
-        if (!ID_OK.test(id) || id === me || !peer || !peer.open) return;
-        if (m.time * 1000 < Date.now() - 90000) return;      // stale announce
-        if (me < id) dial(id);
-      } catch (e) {}
+  function showLogin() { setSig('', 'SIGNED OUT'); $('userInput').focus(); }
+  function authErr(t) { $('authErr').textContent = t || ''; }
+
+  function auth(kind) {
+    const u = $('userInput').value.trim(), p = $('passInput').value;
+    if (!u || !p) { authErr('enter a username and password'); return; }
+    authErr('');
+    $('signIn').disabled = $('signUp').disabled = true;
+    fetch(API + '/api/' + kind, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: u, password: p })
+    })
+      .then(r => r.json().then(j => ({ ok: r.ok, j })))
+      .then(({ ok, j }) => {
+        if (!ok) throw new Error(j.error || 'something went wrong');
+        token = j.token; sset('gxChatToken', token);
+        $('passInput').value = '';
+        enter(j.username, j.disp);
+      })
+      .catch(e => authErr(e instanceof TypeError ? "can't reach the chat server" : e.message))
+      .finally(() => { $('signIn').disabled = $('signUp').disabled = false; });
+  }
+
+  function enter(name, disp) {
+    me = name; cased[name] = disp || name; active = true; retry = 0;
+    $('chatCol').classList.remove('naming');
+    if (typeof gxApplyAuth === 'function') gxApplyAuth(cased[name], true);
+    try { if (typeof setCookie === 'function') setCookie('username', cased[name], 365); } catch (e) {}
+    connect();
+  }
+
+  function lock(on) { $('chatInput').disabled = $('sendBtn').disabled = $('upBtn').disabled = on; }
+
+  // ---------- socket ----------
+  function connect() {
+    clearTimeout(retryT);
+    setSig('wait', 'CONNECTING...');
+    ws = new WebSocket(API.replace(/^http/, 'ws') + '/ws?token=' + encodeURIComponent(token));
+    const mine = ws;
+    mine.onopen = () => { retry = 0; clearInterval(hb); hb = setInterval(() => { try { mine.send('ping'); } catch (e) {} }, 25000); };
+    mine.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; } handle(m); };
+    mine.onclose = () => {
+      clearInterval(hb);
+      if (!active || ws !== mine) return;
+      online.clear(); for (const k in drafts) delete drafts[k];
+      renderMembers(); renderTyping(); lock(true);
+      setSig('wait', 'RECONNECTING...');
+      retryT = setTimeout(connect, Math.min(1000 * 2 ** retry++, 15000));
     };
   }
 
-  function dial(id) {
-    if (conns[id] || pending[id]) return;
-    const c = peer.connect(id, { reliable: true });
-    pending[id] = setTimeout(() => { delete pending[id]; try { c.close(); } catch (e) {} }, 12000);
-    wire(c);
-  }
+  const pinged = x => x.text && new RegExp('(^|\\W)@' + me + '(\\W|$)', 'i').test(x.text);
 
-  function wire(c) {
-    const id = c.peer;
-    const onOpen = () => {
-      clearTimeout(pending[id]); delete pending[id];
-      if (conns[id] && conns[id] !== c) { try { c.close(); } catch (e) {} return; }
-      conns[id] = c;
-      c.send({ t: 'hello', name: myName });
-      if ($('chatInput').value.trim()) c.send({ t: 'typing', on: true });
-      renderMembers();
-    };
-    if (c.open) onOpen(); else c.on('open', onOpen);
-
-    c.on('data', d => {
-      if (!d || typeof d !== 'object') return;
-      if (d.t === 'bye') { removePeer(id); return; }
-      if (d.t === 'hello') {
-        const n = cleanName(d.name) || nameOf(id);
-        const first = !names[id];
-        names[id] = n;
-        if (first) sys(n + ' joined');
-        renderMembers();
-      } else if (d.t === 'chat' && typeof d.text === 'string') {
-        delete drafts[id]; renderTyping(); renderMembers();
-        addMsg(id, d.text.slice(0, 500), false);
-      } else if (d.t === 'typing') {
-        if (d.on === true) drafts[id] = { at: Date.now() }; else delete drafts[id];
-        renderTyping(); renderMembers();
+  function handle(m) {
+    if (m.t === 'hello') {
+      me = m.me; isAdmin = !!m.admin; god = m.god || ''; channels = (m.channels || []).slice(0, 1);
+      pn = m.prefs || {}; pn.nicks = pn.nicks || {}; pn.blocks = pn.blocks || []; pn.mutes = pn.mutes || [];
+      cased = m.cased || {}; pfps = m.pfps || {}; bios = m.bios || {}; dnames = m.dnames || {}; allUsers = m.users || [];
+      online.clear(); (m.online || []).forEach(u => online.add(u)); online.add(me);
+      msgs = {}; unreadN = 0; newDiv = null; updateTitle();
+      setSig('ok', 'ONLINE AS ' + dn(me).toUpperCase());
+      lock(false); renderMembers();
+      openRoom(channels.indexOf((room || '').slice(2)) >= 0 ? room : 'c:' + channels[0]);
+    } else if (m.t === 'presence') {
+      if (m.online) { online.add(m.user); if (m.disp) cased[m.user] = m.disp; if (allUsers.indexOf(m.user) < 0) allUsers.push(m.user); } else { online.delete(m.user); delete drafts[m.user]; }
+      renderMembers(); renderTyping();
+    } else if (m.t === 'typing') {
+      if (m.on) drafts[m.user] = { room: m.room, at: Date.now() }; else delete drafts[m.user];
+      renderTyping(); renderMembers();
+    } else if (m.t === 'userdel') {
+      const u = m.user;
+      allUsers = allUsers.filter(z => z !== u); online.delete(u); delete drafts[u]; delete pfps[u]; delete bios[u]; delete dnames[u]; delete pn.nicks[u];
+      pn.blocks = pn.blocks.filter(z => z !== u); pn.mutes = pn.mutes.filter(z => z !== u);
+      Object.keys(msgs).forEach(k => { msgs[k] = msgs[k].filter(z => z.from !== u); });
+      refreshNames(); renderTyping();
+    } else if (m.t === 'dname') {
+      if (m.name) dnames[m.user] = m.name; else delete dnames[m.user];
+      if (m.user === me) setSig('ok', 'ONLINE AS ' + dn(me).toUpperCase());
+      refreshNames();
+    } else if (m.t === 'bio') {
+      if (m.bio) bios[m.user] = m.bio; else delete bios[m.user];
+    } else if (m.t === 'pfp') {
+      if (m.id) pfps[m.user] = m.id; else delete pfps[m.user];
+      document.querySelectorAll('.av').forEach(el => { if (el.dataset.u === m.user) fillAv(el); });
+    } else if (m.t === 'prefs') {
+      pn = m.prefs; pn.nicks = pn.nicks || {}; pn.blocks = pn.blocks || []; pn.mutes = pn.mutes || [];
+      refreshNames();
+    } else if (m.t === 'hist') {
+      if (m.older) { // older page from scrolling up: prepend it and keep the view where it was
+        oldPending = ''; more[m.room] = !!m.more;
+        const have = {}; (msgs[m.room] || []).forEach(z => { have[z.id] = 1; });
+        msgs[m.room] = m.msgs.filter(z => !have[z.id]).concat(msgs[m.room] || []);
+        if (m.room === room) { const box = $('msgs'), oh = box.scrollHeight; renderMsgs(false); box.scrollTop = box.scrollHeight - oh; }
+        return;
       }
-    });
-    c.on('close', () => {
-      clearTimeout(pending[id]); delete pending[id];
-      if (conns[id] !== c) return;
-      removePeer(id);
-    });
-    c.on('error', () => {});
+      msgs[m.room] = m.msgs; more[m.room] = !!m.more;
+      if (m.room === room) renderMsgs(true);
+    } else if (m.t === 'msg') {
+      const x = m.msg;
+      if (msgs[x.room]) msgs[x.room].push(x);
+      if (pn.blocks.indexOf(x.from) >= 0) return;
+      delete drafts[x.from]; renderTyping(); renderMembers();
+      const ping = x.from !== me && pn.mutes.indexOf(x.from) < 0 && pinged(x);
+      if (x.room === room) {
+        addMsg(x, true);
+        if (ping && document.hidden) pingSound();
+      } else if (ping) {
+        unread[x.room] = (unread[x.room] || 0) + 1; renderChans();
+        toast('Mentioned by ' + dn(x.from)); pingSound();
+      }
+    } else if (m.t === 'del') {
+      if (msgs[m.room]) msgs[m.room] = msgs[m.room].filter(y => y.id !== m.id);
+      if (m.room === room) { const g = document.querySelector('.msg[data-id="' + m.id + '"]'); if (g) g.remove(); idle(); }
+    } else if (m.t === 'edit') {
+      const y = (msgs[m.room] || []).filter(z => z.id === m.id)[0];
+      if (y) { y.text = m.text; y.edited = true; }
+      if (y && m.room === room) { const old = document.querySelector('.msg[data-id="' + m.id + '"]'); if (old) old.replaceWith(buildMsg(y)); }
+    } else if (m.t === 'err') {
+      toast(m.m);
+    }
   }
 
-  // ping everyone; anyone the ping can't reach is removed immediately
-  function pingAll() {
-    Object.keys(conns).forEach(id => {
-      const c = conns[id];
-      const pc = c.peerConnection, dc = c.dataChannel;
-      const dead = !c.open
-        || (dc && dc.readyState !== 'open')
-        || (pc && ['failed', 'closed', 'disconnected'].includes(pc.iceConnectionState));
-      if (dead) return removePeer(id);
-      try { c.send({ t: 'ping' }); } catch (e) { removePeer(id); }
+  // ---------- names / avatars ----------
+  function dn(u) { // private nickname > display name > username
+    if (u !== me && pn.nicks[u]) return pn.nicks[u];
+    return dnames[u] || cased[u] || u;
+  }
+  const same = u => dn(u).toLowerCase() === u; // true when the shown name is just the username
+  function refreshNames() { renderMembers(); if (msgs[room]) renderMsgs(false); }
+
+  function fillAv(el) {
+    const u = el.dataset.u || '', id = pfps[u];
+    el.textContent = '';
+    if (id) { const i = document.createElement('img'); i.alt = ''; i.src = fileUrl(id); i.onerror = () => { i.remove(); el.textContent = u.charAt(0); }; el.appendChild(i); }
+    else el.textContent = u.charAt(0);
+  }
+  function avatar(u, px) {
+    const el = h('div', '', 'av'); el.dataset.u = u;
+    el.style.width = el.style.height = px + 'px'; el.style.fontSize = Math.round(px * 0.5) + 'px';
+    fillAv(el); return el;
+  }
+
+  // ---------- channels ----------
+  function renderChans() {
+    const bar = $('chans'); bar.textContent = '';
+    bar.style.display = channels.length > 1 ? '' : 'none'; // a single channel needs no channel bar
+    channels.forEach(ch => {
+      const r = 'c:' + ch, b = h('button', '# ' + ch, 'gb' + (r === room ? ' selected' : ''), bar);
+      if (unread[r]) h('span', unread[r], 'u', b);
+      b.onclick = () => openRoom(r);
     });
   }
-
-  // drop someone from the list right away
-  function removePeer(id) {
-    const c = conns[id];
-    delete conns[id]; delete drafts[id];
-    if (c) { try { c.close(); } catch (e) {} }
-    if (names[id]) sys(names[id] + ' left');
-    delete names[id];
-    renderMembers(); renderTyping();
+  function openRoom(r) {
+    if (typingOn) { typingOn = false; send({ t: 'typing', room, on: false }); }
+    room = r; oldPending = ''; unread[r] = 0; clearReply();
+    renderChans(); renderTyping();
+    if (msgs[r]) renderMsgs(true); else { $('msgs').textContent = ''; $('idle').hidden = true; send({ t: 'hist', room: r }); }
+    $('chatInput').focus();
   }
-
-  const broadcast = obj => Object.values(conns).forEach(c => { try { if (c.open) c.send(obj); } catch (e) {} });
 
   // ---------- sending ----------
-  window.sendMsg = function () {
+  function sendMsg() {
     const input = $('chatInput'), text = input.value.trim();
-    if (!text || !peer || !peer.open) return;
-    broadcast({ t: 'chat', text });
-    broadcast({ t: 'typing', on: false });
-    addMsg(me, text, true);
-    input.value = '';
+    if (!text || !room) return;
+    send({ t: 'send', room, text, reply: replyTo || undefined });
+    send({ t: 'typing', room, on: false });
+    input.value = ''; clearReply(); mentionUpdate();
     clearInterval(heartbeat); heartbeat = null; typingOn = false;
-  };
-
-  // typing indicator only: sends on/off, never the text itself
-  let typingOn = false;
-  function onTyping() {
-    const has = $('chatInput').value.trim().length > 0;
-    if (has && !typingOn) { typingOn = true; broadcast({ t: 'typing', on: true }); }
-    else if (!has && typingOn) { typingOn = false; broadcast({ t: 'typing', on: false }); }
-    clearInterval(heartbeat);
-    heartbeat = has ? setInterval(() => broadcast({ t: 'typing', on: true }), 4000) : null;
   }
 
+  // typing indicator only: sends on/off, never the text itself
+  let typingOn = false, heartbeat = null;
+  function onTyping() {
+    const has = $('chatInput').value.trim().length > 0;
+    if (has && !typingOn) { typingOn = true; send({ t: 'typing', room, on: true }); }
+    else if (!has && typingOn) { typingOn = false; send({ t: 'typing', room, on: false }); }
+    clearInterval(heartbeat);
+    heartbeat = has ? setInterval(() => send({ t: 'typing', room, on: true }), 4000) : null;
+  }
   function sweepDrafts() {
     let ch = false;
-    for (const id in drafts) if (Date.now() - drafts[id].at > 10000) { delete drafts[id]; ch = true; }
+    for (const u in drafts) if (Date.now() - drafts[u].at > 10000) { delete drafts[u]; ch = true; }
     if (ch) { renderTyping(); renderMembers(); }
   }
 
-  // ---------- rendering ----------
-  function addMsg(id, text, mine) {
-    const box = $('msgs'), div = document.createElement('div');
-    div.className = 'msg ' + (mine ? 'me' : 'them');
-    const meta = document.createElement('div'); meta.className = 'meta';
-    const nm = document.createElement('b'); nm.textContent = mine ? 'YOU' : nameOf(id); nm.className = 'nm' + (mine ? ' mine' : '');
+  // ---------- reply / mentions ----------
+  function setReply(x) {
+    replyTo = { id: x.id, from: x.from, text: (x.text || (x.file ? x.file.name : '')).slice(0, 100) };
+    const b = $('replybar'); b.textContent = '\u21AA Replying to ' + dn(x.from) + ': ' + replyTo.text;
+    const c = h('span', '[ \u2715 ]', '', b); c.onclick = clearReply;
+    b.hidden = false; $('chatInput').focus();
+  }
+  function clearReply() { replyTo = null; $('replybar').hidden = true; }
+
+  function mentionUpdate() {
+    const t = $('chatInput'), mm = /(^|\s)@([a-z0-9_]*)$/i.exec(t.value.slice(0, t.selectionStart)), box = $('mentions');
+    mList = [];
+    if (mm) { const q = mm[2].toLowerCase(); mList = allUsers.filter(u => u.indexOf(q) === 0).slice(0, 6); }
+    box.textContent = '';
+    mList.forEach(u => { const d = h('div', '@' + u, '', box); d.onmousedown = e => { e.preventDefault(); mentionPick(u); }; });
+    box.hidden = !mList.length;
+  }
+  function mentionPick(u) {
+    const t = $('chatInput'), pos = t.selectionStart, pre = t.value.slice(0, pos).replace(/@[a-z0-9_]*$/i, '@' + u + ' ');
+    t.value = pre + t.value.slice(pos); t.selectionStart = t.selectionEnd = pre.length; mentionUpdate(); t.focus();
+  }
+
+  // ---------- upload (50 MB max) ----------
+  function upload(file) {
+    if (!file || !token || !room) return;
+    if (file.size > MAX_FILE) { toast('Max file size is 50 MB'); return; }
+    if (!file.size) { toast('That file is empty'); return; }
+    const btn = $('upBtn'), x = new XMLHttpRequest(), r = room, cap = $('chatInput').value.trim();
+    const done = () => { btn.disabled = false; btn.textContent = 'UPLOAD'; };
+    btn.disabled = true; btn.textContent = '0%';
+    x.open('POST', API + '/api/upload');
+    x.setRequestHeader('Authorization', 'Bearer ' + token);
+    x.setRequestHeader('X-Filename', encodeURIComponent(file.name));
+    x.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+    x.upload.onprogress = e => { if (e.lengthComputable) btn.textContent = Math.round(e.loaded / e.total * 100) + '%'; };
+    x.onload = () => {
+      done();
+      let j = {}; try { j = JSON.parse(x.responseText); } catch (e) {}
+      if (x.status === 200 && j.id) {
+        send({ t: 'send', room: r, text: cap, file: { id: j.id }, reply: replyTo || undefined });
+        clearReply(); if (cap) $('chatInput').value = '';
+      } else toast(j.error || 'upload failed');
+    };
+    x.onerror = () => { done(); toast('upload failed'); };
+    x.send(file);
+  }
+
+  // ---------- messages ----------
+  let pinned = true;
+  const scroll = () => { const b = $('msgs'); b.scrollTop = b.scrollHeight; };
+  function onScroll() {
+    const b = $('msgs'), l = msgs[room];
+    pinned = b.scrollHeight - b.scrollTop - b.clientHeight < 80;
+    if (b.scrollTop > 5 || !l || !l.length || !more[room] || oldPending) return; // all the way up: ask for older saved messages
+    oldPending = room; send({ t: 'hist', room, before: String(l[0].ts).padStart(13, '0') + '-' + l[0].id });
+  }
+  function idle() { $('idle').hidden = !!(msgs[room] && msgs[room].length); }
+
+  function addText(b, t) {
+    t.split(/(@[a-z0-9_]{3,20})/gi).forEach((p, i) => {
+      if (i % 2 && allUsers.indexOf(p.slice(1).toLowerCase()) >= 0) h('span', p, 'mention' + (p.slice(1).toLowerCase() === me ? ' me' : ''), b);
+      else if (p) b.appendChild(document.createTextNode(p));
+    });
+  }
+
+  function replyQuote(r) {
+    const q = h('div', '\u21AA ' + dn(r.from) + ': ' + (r.text || '[file]'), 'msg-reply');
+    q.onclick = () => {
+      const t = document.querySelector('.msg[data-id="' + r.id + '"]');
+      if (!t) return toast('Original message not loaded');
+      t.scrollIntoView({ block: 'center' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1200);
+    };
+    return q;
+  }
+
+  function buildMsg(x) {
+    const mine = x.from === me, d = h('div', '', 'msg ' + (mine ? 'me' : 'them'));
+    d.dataset.id = x.id;
+    const meta = h('div', '', 'meta');
+    const pav = avatar(x.from, 22); pav.style.cursor = 'pointer'; pav.onclick = () => profileDialog(x.from);
+    meta.appendChild(pav);
+    const nm = h('b', mine ? 'YOU' : dn(x.from), 'nm' + (mine ? ' mine' : '')); nm.style.cursor = 'pointer'; nm.onclick = pav.onclick;
     meta.appendChild(nm);
-    meta.appendChild(document.createTextNode(' · ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })));
-    const bub = document.createElement('div'); bub.className = 'bub'; bub.textContent = text;
-    div.appendChild(meta); div.appendChild(bub);
-    if (!mine && away()) {
-      if (!unread) {
-        if (newDiv) newDiv.remove();
-        newDiv = document.createElement('div'); newDiv.className = 'newdiv'; newDiv.textContent = 'NEW MESSAGES';
-        box.appendChild(newDiv);
-      }
-      unread++; updateTitle();
+    if (god && x.from === god) h('span', '[GOD]', 'tag', meta);
+    if (!mine && !same(x.from)) h('span', '@' + x.from, 'un', meta);
+    meta.appendChild(document.createTextNode(' \u00B7 ' + new Date(x.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })));
+    const dots = h('button', '\u22EF', 'dots', meta); dots.title = 'Options';
+    dots.onclick = e => { e.stopPropagation(); const r = dots.getBoundingClientRect(); showMenu(r.left, r.bottom, x, d); };
+    pav.oncontextmenu = nm.oncontextmenu = e => { e.preventDefault(); e.stopPropagation(); userMenu(e.clientX, e.clientY, x.from); };
+    d.oncontextmenu = e => { e.preventDefault(); showMenu(e.clientX, e.clientY, x, d); };
+
+    const bub = h('div', '', 'bub');
+    if (x.reply) bub.appendChild(replyQuote(x.reply));
+    if (x.text) addText(bub, x.text);
+    if (x.text && !mine && pinged(x)) d.classList.add('mentioned');
+    if (x.text && x.edited) h('span', '(edited)', 'msg-edited', bub);
+    if (x.file) {
+      const url = fileUrl(x.file.id), ty = x.file.type || '';
+      let el = null;
+      if (/^image\/(png|jpe?g|gif|webp|avif|bmp)$/.test(ty)) { el = document.createElement('img'); el.alt = x.file.name; el.onload = () => { if (pinned) scroll(); }; }
+      else if (/^video\/(mp4|webm|ogg)$/.test(ty)) { el = document.createElement('video'); el.controls = true; el.preload = 'metadata'; el.onloadedmetadata = () => { if (pinned) scroll(); }; }
+      else if (/^audio\/(mpeg|ogg|wav|webm|mp4)$/.test(ty)) { el = document.createElement('audio'); el.controls = true; }
+      if (el) { el.src = url; bub.appendChild(el); }
+      const a = h('a', '[ ' + x.file.name + ' \u00B7 ' + fmtSize(x.file.size) + ' ]', 'fl', bub);
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
     }
-    stick(() => box.appendChild(div));
+    d.appendChild(meta); d.appendChild(bub);
+    return d;
+  }
+
+  function addMsg(x, live) {
+    if (pn.blocks.indexOf(x.from) >= 0) return;
+    const box = $('msgs'), was = pinned;
+    if (live && x.from !== me && away()) {
+      if (!unreadN) {
+        if (newDiv) newDiv.remove();
+        newDiv = h('div', 'NEW MESSAGES', 'newdiv', box);
+      }
+      unreadN++; updateTitle();
+    }
+    box.appendChild(buildMsg(x));
+    if (live) { idle(); if (was || x.from === me) scroll(); }
+  }
+  function renderMsgs(toBottom) {
+    $('msgs').textContent = ''; newDiv = null;
+    (msgs[room] || []).forEach(x => addMsg(x, false));
+    idle(); if (toBottom) { pinned = true; scroll(); }
   }
 
   // messages keep arriving while the tab is in the background; flag them
   const baseTitle = document.title;
-  let unread = 0, newDiv = null;
+  let unreadN = 0, newDiv = null;
   const away = () => document.hidden || !document.hasFocus();
-  function updateTitle() { document.title = unread ? '(' + unread + ') ' + baseTitle : baseTitle; }
+  function updateTitle() { document.title = unreadN ? '(' + unreadN + ') ' + baseTitle : baseTitle; }
   function seen() {
     if (away()) return;
-    const had = unread > 0;
-    unread = 0; updateTitle();
+    const had = unreadN > 0;
+    unreadN = 0; updateTitle();
     if (had && newDiv) newDiv.scrollIntoView({ block: 'start' });
   }
   document.addEventListener('visibilitychange', seen);
   addEventListener('focus', seen);
 
-  function sys(text) {
-    const div = document.createElement('div'); div.className = 'sys'; div.textContent = '— ' + text + ' —';
-    stick(() => $('msgs').appendChild(div));
-  }
-
-  function stick(add) {
-    const b = $('msgs'), atEnd = b.scrollHeight - b.scrollTop - b.clientHeight < 80;
-    add(); if (atEnd) b.scrollTop = b.scrollHeight;
-  }
-
   function renderTyping() {
-    const p = $('typingPanel'); p.innerHTML = '';
-    const ids = Object.keys(drafts);
-    p.style.display = ids.length ? 'block' : 'none';
-    ids.forEach(id => {
-      const row = document.createElement('div'); row.className = 'tp';
-      const n = document.createElement('b'); n.textContent = nameOf(id);
-      const t = document.createElement('span'); t.textContent = 'is typing...';
-      row.appendChild(n); row.appendChild(t);
-      p.appendChild(row);
+    const p = $('typingPanel'); p.textContent = '';
+    const us = Object.keys(drafts).filter(u => drafts[u].room === room && pn.blocks.indexOf(u) < 0);
+    p.style.display = us.length ? 'block' : 'none';
+    us.forEach(u => {
+      const row = h('div', '', 'tp', p);
+      h('b', dn(u), '', row); h('span', 'is typing...', '', row);
     });
   }
 
   function renderMembers() {
-    const box = $('members'); box.innerHTML = '';
-    const add = (id, label) => {
-      const d = document.createElement('div'); d.className = 'member';
-      const dot = document.createElement('i'); dot.className = 'mdot';
-      const n = document.createElement('span'); n.textContent = label;
-      d.appendChild(dot); d.appendChild(n);
-      if (drafts[id]) { const t = document.createElement('em'); t.textContent = 'typing...'; d.appendChild(t); }
-      box.appendChild(d);
+    const box = $('members'); box.textContent = '';
+    const add = u => {
+      const d = h('div', '', 'member', box);
+      d.appendChild(avatar(u, 22));
+      h('span', dn(u) + (u === me ? ' (you)' : ''), '', d);
+      if (drafts[u] && drafts[u].room === room) h('em', 'typing...', '', d);
+      d.onclick = () => profileDialog(u);
+      d.oncontextmenu = e => { e.preventDefault(); userMenu(e.clientX, e.clientY, u); };
     };
-    if (me) add(me, myName + ' (you)');
-    Object.keys(conns).forEach(id => add(id, nameOf(id)));
-    $('onlineCount').textContent = (Object.keys(conns).length + (me ? 1 : 0)) + ' ONLINE';
+    if (me && online.size) add(me);
+    [...online].filter(u => u !== me).sort().forEach(add);
+    $('onlineCount').textContent = online.size + ' ONLINE';
+  }
+
+  // ---------- right-click menus ----------
+  function closeMenu() { const c = $('ctx'); if (c) c.remove(); }
+  function menuBox() { closeMenu(); const c = h('div', '', ''); c.id = 'ctx'; return c; }
+  function menuItem(c, label, fn, bad) { const i = h('div', label, bad ? 'bad' : '', c); i.onclick = () => { closeMenu(); fn(); }; }
+  function placeMenu(c, px, py) {
+    document.body.appendChild(c);
+    c.style.left = Math.max(4, Math.min(px, innerWidth - c.offsetWidth - 4)) + 'px';
+    c.style.top = Math.max(4, Math.min(py, innerHeight - c.offsetHeight - 4)) + 'px';
+  }
+  function showMenu(px, py, x, d) {
+    const c = menuBox();
+    menuItem(c, 'REPLY', () => setReply(x));
+    if (x.from === me) menuItem(c, 'EDIT', () => startEdit(x, d));
+    if (x.from === me || isAdmin) menuItem(c, 'DELETE', () => send({ t: 'del', room: x.room, id: x.id, ts: x.ts }), true);
+    placeMenu(c, px, py);
+  }
+  function userMenu(px, py, u) {
+    const c = menuBox(), blocked = pn.blocks.indexOf(u) >= 0, muted = pn.mutes.indexOf(u) >= 0;
+    const hd = h('div', '', 'hd', c); hd.onclick = e => e.stopPropagation();
+    const nm = h('div', dn(u) + (!same(u) ? '  (@' + u + ')' : '') + (u === god ? '  [GOD]' : ''), '', hd); nm.style.cssText = 'font-weight:bold;color:var(--accent);margin-bottom:4px';
+    const bio = h('div', bios[u] || 'No bio yet', '', hd); bio.style.cssText = 'color:var(--text-dim);font-size:11px';
+    menuItem(c, 'PROFILE', () => profileDialog(u));
+    if (u !== me) {
+      menuItem(c, 'NICKNAME', () => askText('NICKNAME FOR @' + u + ' (ONLY YOU SEE IT)', pn.nicks[u] || '', 32, v => send({ t: 'pnick', user: u, name: v })));
+      menuItem(c, blocked ? 'UNBLOCK' : 'BLOCK', () => send({ t: 'block', user: u, on: !blocked }), !blocked);
+      menuItem(c, muted ? 'UNMUTE' : 'MUTE', () => send({ t: 'pmute', user: u, on: !muted }));
+    }
+    placeMenu(c, px, py);
+  }
+  document.addEventListener('click', closeMenu);
+  document.addEventListener('scroll', closeMenu, true);
+  addEventListener('resize', closeMenu);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+  function startEdit(x, d) {
+    const bub = d.querySelector('.bub');
+    const ta = h('textarea', '', 'msg-edit'); ta.rows = 2; ta.maxLength = 2000; ta.value = x.text || '';
+    const hint = h('div', 'ENTER = SAVE \u00B7 ESC = CANCEL', 'msg-edit-hint');
+    bub.textContent = ''; bub.appendChild(ta); bub.appendChild(hint);
+    ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+    const cancel = () => d.replaceWith(buildMsg(x));
+    ta.onkeydown = e => {
+      if (e.key === 'Escape') { e.stopPropagation(); cancel(); }
+      else if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        const v = ta.value.trim();
+        if (v === (x.text || '')) return cancel();
+        if (!v && !x.file) return toast("Message can't be empty");
+        send({ t: 'edit', room: x.room, id: x.id, ts: x.ts, text: v });
+        cancel(); // shows the old text for a split second until the server confirms
+      }
+    };
+  }
+
+  // ---------- dialogs ----------
+  function overlay(boxCls) {
+    const o = h('div', '', 'ov', document.body), box = h('div', '', 'dlg ' + (boxCls || ''), o);
+    return { o, box };
+  }
+  function xBtn(box, fn) { const b = h('button', '\u2715', 'xb', box); b.onclick = fn; }
+
+  function askText(title, val, max, cb) {
+    const { o, box } = overlay('sm');
+    h('div', title, 'dt', box);
+    const i = h('input', '', 'din', box); i.placeholder = 'Leave empty to remove'; i.maxLength = max; i.value = val || ''; i.setAttribute('autocomplete', 'off');
+    const r = h('div', '', 'drow', box), close = () => o.remove(), go = () => { const v = i.value.trim(); close(); cb(v); };
+    h('button', 'SAVE', 'gb', r).onclick = go; h('button', 'CANCEL', 'gb', r).onclick = close;
+    i.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') go(); else if (e.key === 'Escape') close(); };
+    o.onclick = e => { if (e.target === o) close(); };
+    i.focus(); i.select();
+  }
+
+  function profileDialog(u) {
+    const { o, box } = overlay('sm'), close = () => { o.remove(); document.removeEventListener('keydown', esc); };
+    const esc = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', esc);
+    box.style.textAlign = 'center'; xBtn(box, close);
+    const av = h('div', '', 'center', box); av.appendChild(avatar(u, 72));
+    const nm = h('div', same(u) ? dn(u) : dn(u) + '  (@' + u + ')', 'dt', box); nm.style.marginTop = '8px';
+    h('div', 'ABOUT ME', 'dl', box);
+    const bio = h('div', bios[u] || 'No bio yet', 'bio', box);
+    o.onclick = e => { if (e.target === o) close(); };
   }
 })();
 </script>

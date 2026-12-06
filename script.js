@@ -746,16 +746,91 @@ function resetWispUrl() {
     showToast('Reset to default WISP server.');
 }
 
+// ===== CHAT SIGN-IN STATE (sidebar name + status) =====
+const GX_CHAT_API = 'https://gx-chat.jonstearns00-3.workers.dev';
+function gxApplyAuth(name, remember) {
+    document.querySelectorAll('.profile-name, #profile-name').forEach(el => el.textContent = name || 'Not Signed In');
+    document.querySelectorAll('.profile-name').forEach(el => el.title = name ? 'Click to change your display name' : 'Sign in to add a Display Name');
+    document.querySelectorAll('.profile-status').forEach(el => {
+        const dot = el.querySelector('.status-dot');
+        el.textContent = '';
+        if (dot) el.appendChild(dot);
+        el.appendChild(document.createTextNode(name ? 'ONLINE' : 'OFFLINE'));
+        el.classList.toggle('offline', !name);
+    });
+    if (name && remember) setCookie('username', name, 365);
+}
+function gxCheckAuth() {
+    const token = _lsGet('gxChatToken');
+    if (!token) { gxApplyAuth(null); return; }
+    gxApplyAuth(getCookie('username') || 'Signed In');
+    fetch(GX_CHAT_API + '/api/me', { headers: { Authorization: 'Bearer ' + token } })
+        .then(r => r.ok ? r.json() : Promise.reject(r.status))
+        .then(j => gxApplyAuth(j.disp || j.username, true))
+        .catch(st => {
+            if (st === 401) {
+                try { localStorage.removeItem('gxChatToken'); } catch (e) { delete _memStore['gxChatToken']; }
+                gxApplyAuth(null);
+            }
+        });
+}
+
+// Account Settings lives in its own popup window (account.html)
+function openAccountSettings() {
+    const w = Math.min(960, screen.availWidth - 40), h = Math.min(760, screen.availHeight - 40);
+    const l = Math.max(0, Math.round((screen.availWidth - w) / 2)), t = Math.max(0, Math.round((screen.availHeight - h) / 2));
+    const pop = window.open('account.html', 'gxAccount', 'popup=yes,width=' + w + ',height=' + h + ',left=' + l + ',top=' + t);
+    if (!pop) { window.location.href = 'account.html'; return; }
+    pop.focus();
+}
+// keep every open launcher window in sync with the chat sign-in
+window.addEventListener('storage', e => { if (e.key === 'gxChatToken' || e.key === 'username') gxCheckAuth(); });
+
+// click the sidebar name to type a new display name
+function gxEditName(el) {
+    if (el.querySelector('input')) return;
+    const token = _lsGet('gxChatToken');
+    if (!token) { showToast('Sign in to add a Display Name'); return; }
+    const cur = el.textContent;
+    const inp = document.createElement('input');
+    inp.className = 'profile-edit'; inp.maxLength = 32; inp.value = cur; inp.spellcheck = false;
+    el.textContent = ''; el.appendChild(inp); inp.focus(); inp.select();
+    let done = false;
+    const finish = (save) => {
+        if (done) return; done = true;
+        const v = inp.value.trim();
+        el.textContent = cur;
+        if (!save || v === cur) return;
+        fetch(GX_CHAT_API + '/api/profile', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ dname: v }) })
+            .then(r => r.json().then(j => { if (!r.ok) { const e = new Error(j.error || 'failed'); e.status = r.status; throw e; } return j; }))
+            .then(j => {
+                gxApplyAuth(j.dname || j.username, true);
+                showToast('Display name saved');
+                document.dispatchEvent(new CustomEvent('gx-profile', { detail: j }));
+            })
+            .catch(e => {
+                if (e.status === 401) {
+                    try { localStorage.removeItem('gxChatToken'); } catch (x) { delete _memStore['gxChatToken']; }
+                    gxApplyAuth(null);
+                } else showToast(e instanceof TypeError ? "Can't reach the chat server" : e.message.charAt(0).toUpperCase() + e.message.slice(1), true);
+            });
+    };
+    inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') finish(true);
+        else if (e.key === 'Escape') { e.stopPropagation(); finish(false); }
+    });
+    inp.addEventListener('blur', () => finish(true));
+}
+
 // ===== DOM READY =====
 document.addEventListener('DOMContentLoaded', () => {
 
-    // Apply saved username
-    const username = getCookie('username');
-    if (username) {
-        document.querySelectorAll('.profile-name, #profile-name').forEach(el => el.textContent = username);
-        const input = document.getElementById('username-input');
-        if (input) input.value = username;
-    }
+    // Sidebar name + online/offline status follow the chat sign-in
+    gxCheckAuth();
+    document.addEventListener('click', e => {
+        const el = e.target.closest && e.target.closest('.profile-name');
+        if (el) gxEditName(el);
+    });
 
     // Apply saved theme
     const savedTheme = getCookie('launcherTheme') || 'default';

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GX-Launcher // Account</title>
+  <link rel="icon" type="image/png" href="resources/main.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <style>
+    .settings-btn-ghost {
+      background: transparent;
+      border: 1px solid #444;
+      color: #888;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 11px;
+      padding: 6px 14px;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      transition: border-color 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .settings-btn-ghost:hover {
+      border-color: var(--accent, #cc0000);
+      color: var(--accent, #cc0000);
+    }
+    .settings-btn-ghost.selected {
+      border-color: var(--accent, #cc0000);
+      color: var(--accent, #cc0000);
+      background: var(--accent-glow, rgba(180,0,0,0.18));
+    }
+    /* ── CHAT ACCOUNT ── */
+    .ca-av {
+      width: 56px; height: 56px; flex: none;
+      border-radius: 50%; overflow: hidden;
+      background: var(--bg3); border: 1px solid var(--border2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); font-family: var(--mono); font-size: 24px; text-transform: uppercase;
+    }
+    .ca-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ca-text { width: 260px; max-width: 100%; resize: none; font-family: var(--mono); }
+    .ca-list { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 10px; }
+    .ca-item { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text); font-family: 'Segoe UI', sans-serif; }
+    .ca-item span { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+    .ca-sub { font-size: 10px; letter-spacing: 0.12em; color: var(--text-dim); margin: 10px 0 4px; font-family: 'Segoe UI', sans-serif; }
+    .settings-btn-ghost.danger { color: #f55; border-color: #f55; }
+    .settings-btn-ghost.danger:hover { color: #f55; border-color: #f55; background: rgba(255,85,85,0.12); }
+    .ca-err { min-height: 14px; font-size: 11px; color: #f55; font-family: 'Segoe UI', sans-serif; }
+
+    /* ── ACCOUNT SETTINGS SUB MENU ── */
+    .settings-row[hidden], .ca-form[hidden], .ca-del-confirm[hidden] { display: none; }
+    .acct-back { margin-bottom: 22px; }
+    .ca-card { display: flex; align-items: center; gap: 16px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--border); margin-bottom: 3px; }
+    .ca-card-name { flex: 1; min-width: 0; }
+    .ca-card-user { font-size: 16px; font-weight: 700; color: var(--text-bright); letter-spacing: 0.04em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ca-card-sub { font-family: var(--mono); font-size: 10px; color: var(--text-dim); margin-top: 4px; letter-spacing: 0.1em; }
+    .ca-card-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ca-form { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 15px; background: var(--panel); border: 1px solid var(--border); }
+    .ca-form-title { font-family: var(--mono); font-size: 13px; letter-spacing: 0.2em; color: var(--text-bright); margin-bottom: 6px; }
+    .ca-form .settings-input { width: min(360px, 100%); box-sizing: border-box; }
+    .ca-form-btns { display: flex; gap: 8px; width: min(360px, 100%); }
+    .ca-form-btns .settings-btn-ghost { flex: 1; }
+    .ca-form-hint { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--text-dim); text-align: center; }
+    .ca-danger { background: var(--panel); border: 1px solid #5a1a1a; }
+    .ca-danger .settings-row { border: none; margin: 0; background: transparent; }
+    .ca-del-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 15px 14px; }
+    .ca-del-confirm .ca-err { flex-basis: 100%; }
+    .acct-head { display: flex; align-items: center; justify-content: flex-end; margin-bottom: 22px; }
+    .acct-title { font-family: var(--mono); font-size: 13px; letter-spacing: 0.24em; color: var(--text-bright); }
+    .acct-title span { color: var(--accent); }
+    .title-bar::after { display: none; }
+    /* signed-out view fills the whole window */
+    .settings-scroll { display: flex; flex-direction: column; }
+    #ca-out { flex: 1; display: flex; flex-direction: column; }
+    #ca-out[hidden] { display: none; }
+    #ca-out .settings-section { flex: 1; display: flex; flex-direction: column; margin-bottom: 0; }
+    .ca-form { flex: 1; align-items: stretch; justify-content: center; gap: 12px; padding: 26px 8%; }
+    .ca-form-title { text-align: center; font-size: 15px; margin-bottom: 10px; }
+    .ca-form .settings-input { width: 100%; padding: 12px 14px; font-size: 14px; }
+    .ca-form-btns { width: 100%; }
+    .ca-form-btns .settings-btn-ghost { padding: 12px; }
+  </style>
+</head>
+<body>
+
+<div class="launcher">
+
+  <!-- TITLE BAR -->
+  <div class="title-bar">
+    <div class="title-logo">
+      <div class="title-dot"></div>
+      GX-LAUNCHER <span class="ver">2.6</span>
+    </div>
+  </div>
+
+  <div class="settings-scroll">
+        <!-- signed out -->
+        <div id="ca-out">
+          <div class="settings-section">
+            <div class="settings-section-title">Account</div>
+            <div class="ca-form" id="ca-form">
+              <div class="ca-form-title">SIGN IN OR CREATE ACCOUNT</div>
+              <input class="settings-input" id="ca-user-in" type="text" placeholder="Username" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false">
+              <input class="settings-input" id="ca-pass-in" type="password" placeholder="Password" maxlength="128" autocomplete="current-password">
+              <div class="ca-form-btns"><button class="settings-btn-ghost" id="ca-do-login">SIGN IN</button><button class="settings-btn-ghost" id="ca-do-reg">CREATE ACCOUNT</button></div>
+              <div class="ca-err" id="ca-auth-err"></div>
+              <div class="ca-form-hint">USERNAME 3-20 LETTERS, NUMBERS OR _ &middot; PASSWORD 6+</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- signed in -->
+        <div id="ca-in" hidden>
+          <div class="settings-section">
+            <div class="settings-section-title">Profile</div>
+            <div class="ca-card">
+              <div class="ca-av" id="ca-av"></div>
+              <div class="ca-card-name"><div class="ca-card-user" id="ca-user"></div><div class="ca-card-sub">SIGNED IN TO CHAT</div></div>
+              <div class="ca-card-btns">
+                <button class="settings-btn-ghost" id="ca-pic">Change picture</button>
+                <button class="settings-btn-ghost" id="ca-pic-rm">Remove</button>
+                <input type="file" id="ca-file" accept="image/*" hidden>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Display Name</div>
+                <div class="settings-desc">Any text or symbols. Your username stays the same.</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <input class="settings-input" id="ca-dn" type="text" maxlength="32" placeholder="Display name" autocomplete="off">
+                <button class="settings-btn" id="ca-dn-save">Save</button>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">About Me</div>
+                <div class="settings-desc">Short bio shown on your profile.</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <textarea class="settings-input ca-text" id="ca-bio" rows="3" maxlength="190" placeholder="Write a short bio..."></textarea>
+                <button class="settings-btn" id="ca-bio-save">Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-section-title">Privacy</div>
+            <div class="settings-row" style="display:block;">
+              <div class="settings-label">Blocked / Muted</div>
+              <div class="settings-desc">Blocked users' messages are hidden. Muted users still show, with no notifications. You can also block or mute from a name in chat.</div>
+              <div class="ca-sub" id="ca-blocked-t">BLOCKED</div>
+              <div class="ca-list" id="ca-blocked"></div>
+              <div class="ca-sub" id="ca-muted-t">MUTED</div>
+              <div class="ca-list" id="ca-muted"></div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <input class="settings-input" id="ca-add" type="text" maxlength="20" placeholder="Username" autocomplete="off" autocapitalize="off" spellcheck="false">
+                <button class="settings-btn-ghost" id="ca-block">Block</button>
+                <button class="settings-btn-ghost" id="ca-mute">Mute</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-section-title">Account</div>
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Log out</div>
+                <div class="settings-desc">Sign out of chat on this browser.</div>
+              </div>
+              <button class="settings-btn-ghost" id="ca-logout">Log out</button>
+            </div>
+            <div class="ca-danger">
+              <div class="settings-row">
+                <div>
+                  <div class="settings-label" style="color:#f55;">Danger zone</div>
+                  <div class="settings-desc">Permanently deletes your account, messages, files and profile, and frees the username. This can't be undone.</div>
+                </div>
+                <button class="settings-btn-ghost danger" id="ca-del">Delete account</button>
+              </div>
+              <div class="ca-del-confirm" id="ca-del-row" hidden>
+                <input class="settings-input" id="ca-del-pw" type="password" maxlength="128" placeholder="Enter password to confirm" autocomplete="current-password">
+                <button class="settings-btn-ghost danger" id="ca-del-go">Delete forever</button>
+                <button class="settings-btn-ghost" id="ca-del-no">Cancel</button>
+                <div class="ca-err" id="ca-del-err"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var API = 'https://gx-chat.jonstearns00-3.workers.dev', KEY = 'gxChatToken';
+  var $ = function (id) { return document.getElementById(id); };
+  var token = '', P = null;
+  try { token = localStorage.getItem(KEY) || ''; } catch (e) {}
+
+  function call(path, body) {
+    var o = { method: body ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + token } };
+    if (body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
+    return fetch(API + path, o).then(function (r) {
+      return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.error || 'failed'); e.status = r.status; throw e; } return j; });
+    });
+  }
+  function fail(e) {
+    if (e.status === 401) { signedOut(); return; }
+    showToast(e instanceof TypeError ? "Can't reach the chat server" : e.message.charAt(0).toUpperCase() + e.message.slice(1), true);
+  }
+  function signedOut() {
+    token = ''; P = null;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    $('ca-in').hidden = true; $('ca-out').hidden = false;
+    if (window.gxApplyAuth) gxApplyAuth(null);
+  }
+
+  function list(box, titleEl, arr, kind) {
+    box.textContent = '';
+    titleEl.style.display = arr.length ? '' : 'none';
+    arr.forEach(function (u) {
+      var r = document.createElement('div'); r.className = 'ca-item';
+      var n = document.createElement('span'); n.textContent = '@' + u; r.appendChild(n);
+      var b = document.createElement('button'); b.className = 'settings-btn-ghost'; b.textContent = kind === 'block' ? 'Unblock' : 'Unmute';
+      b.onclick = function () { pref(kind, u, false); };
+      r.appendChild(b); box.appendChild(r);
+    });
+  }
+  function render(j) {
+    P = j;
+    $('ca-out').hidden = true; $('ca-in').hidden = false;
+    if (window.gxApplyAuth) gxApplyAuth(j.dname || j.username, true);
+    $('ca-user').textContent = '@' + j.username;
+    var av = $('ca-av'); av.textContent = '';
+    if (j.pfp) {
+      var i = document.createElement('img'); i.alt = ''; i.src = API + '/api/file/' + j.pfp;
+      i.onerror = function () { i.remove(); av.textContent = j.username.charAt(0); };
+      av.appendChild(i);
+    } else av.textContent = j.username.charAt(0);
+    $('ca-dn').value = j.dname || '';
+    $('ca-bio').value = j.bio || '';
+    list($('ca-blocked'), $('ca-blocked-t'), j.prefs.blocks, 'block');
+    list($('ca-muted'), $('ca-muted-t'), j.prefs.mutes, 'pmute');
+  }
+  function save(body, msg) { return call('/api/profile', body).then(function (j) { render(j); if (msg) showToast(msg); }).catch(fail); }
+  function pref(kind, user, on) { return save({ pref: { kind: kind, user: user, on: on } }); }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    if (token) call('/api/profile').then(render).catch(fail);
+    else $('ca-user-in').focus();
+    window.addEventListener('storage', function (e) { if (e.key === 'username' && token) call('/api/profile').then(render).catch(fail); });
+    window.addEventListener('storage', function (e) { if (e.key === 'gxChatToken') location.reload(); });
+
+    var authGo = function (kind) {
+      var u = $('ca-user-in').value.trim(), p = $('ca-pass-in').value, err = $('ca-auth-err');
+      if (!u || !p) { err.textContent = 'enter a username and password'; return; }
+      err.textContent = '';
+      $('ca-do-login').disabled = $('ca-do-reg').disabled = true;
+      fetch(API + '/api/' + kind, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u, password: p }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'something went wrong'); return j; }); })
+        .then(function (j) {
+          token = j.token;
+          try { localStorage.setItem(KEY, token); } catch (e) {}
+          $('ca-pass-in').value = ''; $('ca-user-in').value = '';
+          return call('/api/profile').then(render);
+        })
+        .catch(function (e) { err.textContent = e instanceof TypeError ? "can't reach the chat server" : e.message; })
+        .then(function () { $('ca-do-login').disabled = $('ca-do-reg').disabled = false; });
+    };
+    $('ca-do-login').onclick = function () { authGo('login'); };
+    $('ca-do-reg').onclick = function () { authGo('register'); };
+    [$('ca-user-in'), $('ca-pass-in')].forEach(function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') authGo('login'); }); });
+
+    $('ca-dn-save').onclick = function () { save({ dname: $('ca-dn').value }, 'Display name saved'); };
+    $('ca-bio-save').onclick = function () { save({ bio: $('ca-bio').value }, 'Bio saved'); };
+    $('ca-pic').onclick = function () { $('ca-file').click(); };
+    $('ca-av').onclick = function () { $('ca-file').click(); };
+    $('ca-pic-rm').onclick = function () { if (P && P.pfp) save({ pfp: null }, 'Picture removed'); else showToast('No picture set', true); };
+    $('ca-file').onchange = function () { setPicture($('ca-file').files[0]); $('ca-file').value = ''; };
+
+    var who = function () { var v = $('ca-add').value.trim().toLowerCase().replace(/^@/, ''); $('ca-add').value = ''; return v; };
+    $('ca-block').onclick = function () { var v = who(); if (v) pref('block', v, true); };
+    $('ca-mute').onclick = function () { var v = who(); if (v) pref('pmute', v, true); };
+
+    $('ca-logout').onclick = function () { signedOut(); showToast('Logged out of chat'); };
+    $('ca-del').onclick = function () { $('ca-del-row').hidden = false; $('ca-del-pw').focus(); };
+    $('ca-del-no').onclick = function () { $('ca-del-row').hidden = true; $('ca-del-pw').value = ''; $('ca-del-err').textContent = ''; };
+    var go = function () {
+      var pw = $('ca-del-pw').value; if (!pw) return;
+      $('ca-del-err').textContent = '';
+      fetch(API + '/api/delete', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ password: pw }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'delete failed'); }); })
+        .then(function () { $('ca-del-no').onclick(); signedOut(); showToast('Account deleted'); })
+        .catch(function (e) { $('ca-del-err').textContent = e instanceof TypeError ? "Can't reach the chat server" : e.message; });
+    };
+    $('ca-del-go').onclick = go;
+    $('ca-del-pw').onkeydown = function (e) { if (e.key === 'Enter') go(); };
+  });
+
+  // square-crop to 128px, upload, then set it as the profile picture
+  function setPicture(f) {
+    if (!f || !token) return;
+    var url = URL.createObjectURL(f), im = new Image();
+    im.onerror = function () { URL.revokeObjectURL(url); showToast("That isn't a picture", true); };
+    im.onload = function () {
+      URL.revokeObjectURL(url);
+      var N = 128, c = document.createElement('canvas'); c.width = c.height = N;
+      var side = Math.min(im.naturalWidth, im.naturalHeight), sx = (im.naturalWidth - side) / 2, sy = (im.naturalHeight - side) / 2;
+      var g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, sx, sy, side, side, 0, 0, N, N);
+      c.toBlob(function (b) {
+        if (!b) return showToast('Picture failed', true);
+        fetch(API + '/api/upload', { method: 'POST', body: b, headers: { Authorization: 'Bearer ' + token, 'X-Filename': 'pfp.jpg', 'Content-Type': 'image/jpeg' } })
+          .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'upload failed'); return j; }); })
+          .then(function (j) { return save({ pfp: j.id }, 'Picture saved'); })
+          .catch(fail);
+      }, 'image/jpeg', 0.9);
+    };
+    im.src = url;
+  }
+})();
+</script>
+</body>
+</html>

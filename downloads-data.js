@@ -751,6 +751,14 @@ const DOWNLOAD_GROUPS = [
     "group": "Custom Clients",
     "items": [
       {
+        "folder": "Dylan Client",
+        "label": "Dylan Client (26.3-u1)",
+        "multi": false,
+        "files": [
+          "index.html"
+        ]
+      },
+      {
         "folder": "Chromium Client",
         "label": "Chromium Client (26.2-u1)",
         "multi": false,
@@ -775,6 +783,22 @@ const DOWNLOAD_GROUPS = [
         ]
       },
       {
+        "folder": "Solix Client",
+        "label": "Solix Client (1.14.4 u1)",
+        "multi": false,
+        "files": [
+          "index.html"
+        ]
+      },
+      {
+        "folder": "Updraft Client",
+        "label": "Updraft Client (1.14.4 u1)",
+        "multi": false,
+        "files": [
+          "index.html"
+        ]
+      },
+      {
         "folder": "EB Client 1.8.8",
         "label": "EB Client (1.8.8 u53)",
         "multi": false,
@@ -785,6 +809,22 @@ const DOWNLOAD_GROUPS = [
       {
         "folder": "Aero Client",
         "label": "Areo Client (1.12.2-u2)",
+        "multi": false,
+        "files": [
+          "index.html"
+        ]
+      },
+      {
+        "folder": "Aura Client",
+        "label": "Aura Client (1.12.2-u2)",
+        "multi": false,
+        "files": [
+          "index.html"
+        ]
+      },
+      {
+        "folder": "Stratus Client",
+        "label": "Stratus Client (1.12.2-u2)",
         "multi": false,
         "files": [
           "index.html"

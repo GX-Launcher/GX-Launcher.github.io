@@ -277,6 +277,11 @@ body::before {
   box-shadow: 0 0 5px var(--accent);
   animation: gx-pulse 2s ease-in-out infinite;
 }
+.profile-name { cursor: pointer; transition: color 0.13s; }
+.profile-name:hover { color: var(--accent); }
+.profile-edit { width: 100%; box-sizing: border-box; background: var(--bg); border: 1px solid var(--accent); color: var(--text-bright); font: inherit; letter-spacing: inherit; padding: 1px 4px; outline: none; }
+.profile-status.offline { color: var(--text-dim); }
+.profile-status.offline .status-dot { background: var(--text-dim); box-shadow: none; animation: none; }
 
 /* Nav */
 nav { flex: 1; min-height: 0; padding: 6px 0; overflow-y: auto; }
